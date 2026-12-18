@@ -185,31 +185,6 @@ html.demo .page { border-radius: calc(12px / var(--demo-scale)); }
   pointer-events: none;
 }
 .pill-name-bar { position: relative; height: 44px; }
-/* A thin slanted streak of light crosses the whole pill under the mouse (menu.js sets --glow-x) */
-.pill-glow {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 0.4s cubic-bezier(0.65, 0, 0.35, 1);
-  pointer-events: none;
-}
-.pill-glow::before {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -18px;
-  width: 36px;
-  height: 200%;
-  background: linear-gradient(90deg, transparent, rgba(238, 234, 241, 0.05), transparent);
-  translate: var(--glow-x, 0) 0;
-  rotate: 20deg;
-  /* Its own layer: moving it does not repaint the pill or rerun its blur */
-  will-change: translate;
-}
-.pill-name:not(.is-open):hover .pill-glow { opacity: 1; }
-@media (hover: none) { .pill-glow { display: none; } }
 .name-swap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .name {
   position: absolute;
@@ -912,6 +887,18 @@ a.case-intro-lead:hover .case-intro-arrow { translate: 3px -3px; }
   .case-grain { display: none; }
 }
 @keyframes case-glow { from { opacity: 0; } }
+/* Experiment (prism.js, ?prism): a WebGL prism in place of the bitmap light, as wide as the light and centred
+   on the logo; its apex sits on the logo and it widens down the page */
+.case-prism {
+  --light-w: clamp(720px, 160cqw, 2400px);
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: calc(var(--logo-x) - var(--light-w) / 2);
+  width: var(--light-w);
+}
+/* The grain goes too: blended over the canvas's clear pixels it turns into a grey veil */
+.has-prism .case-light, .has-prism .case-grain { display: none; }
 /* Scrolling down draws the light back into the logo, the reverse of its opening: it shrinks towards the
    logo and fades, and the card's edge and inner glow go with it; scrolling up lets it out again.
    Scroll-driven, so it runs on the compositor (Chrome, Safari 26); elsewhere the light just scrolls away */
@@ -939,12 +926,11 @@ a.case-intro-lead:hover .case-intro-arrow { translate: 3px -3px; }
 /* Case themes: the logo and the colours of its metal and light. A colour given as "r g b" is used
    at several strengths. Winline is orange; Chexx is violet and pink */
 .case-winline {
-  --logo-ratio: 100 / 24;
-  --depth-step: 0.5px;
+  --logo-ratio: 483 / 116;
+  --depth-step: 0.68px;
   --wall: #e8600f;
   --wall-shine: #ffb27a;
   --wall-dark: #3a1200;
-  --metal: linear-gradient(115deg, #6e2200, #ff6a13 14%, #ffd9b0 22%, #ff7a1f 30%, #a33a00 44%, #ff8a3d 58%, #fff0dc 64%, #ff6a13 72%, #5a1a00);
   --halo: 255 196 110;
   --text-lit: 255 226 196;
   --glow: 255 112 36;
@@ -957,10 +943,60 @@ a.case-intro-lead:hover .case-intro-arrow { translate: 3px -3px; }
   --light-b: url(assets/case-light-winline-b.webp?v=354f082c);
   --light-c: url(assets/case-light-winline-c.webp?v=ecc20d6e);
 }
-.case-winline .case-logo-face, .case-winline .case-logo-halo { background-image: url(assets/winline.svg?v=46f1b8ae); }
-/* The pill's outline is a plain rounded box, cheaper than a mask */
-.case-winline .case-layer, .case-winline .case-logo-gloss { border-radius: 999px; }
-.case-winline .case-logo-metal { -webkit-mask: url(assets/winline-rim.svg?v=d70d9c32) center / contain no-repeat; mask: url(assets/winline-rim.svg?v=d70d9c32) center / contain no-repeat; }
+/* Official artwork: https://winline.ru/assets/shared/svg/main-logo.svg */
+.case-winline .case-logo-face, .case-winline .case-logo-halo {
+  background-image: url(assets/winline.svg?v=0e9ea183);
+}
+.case-winline .case-layer,
+.case-winline .case-logo-face { border-radius: 999px; }
+/* Continuous side wall without contrasting stripes between layers. */
+.case-winline .case-layer {
+  background:
+    linear-gradient(90deg, #411304aa, #ffb15980 4%, transparent 12% 77%, #ffbd6433 89%, #46120299 97%, #ffb16c88),
+    color-mix(in srgb, #ff721a, #2c0802 calc(var(--i) * 5%));
+}
+.case-winline .case-logo-halo { transform: translateZ(-1px); }
+/* Composite the entire front as one surface during rotation. */
+.case-winline .case-logo-face {
+  isolation: isolate;
+  transform: translateZ(0.5px);
+  box-shadow: inset 0 1px 1px #fff4c9, inset 0 -1px 1px #ae3100;
+}
+.case-winline .case-logo-face::after {
+  content: "";
+  position: absolute;
+  inset: 10% 2.4% 11%;
+  border-radius: inherit;
+  box-shadow: inset 0 2px 4px #000b, inset 0 -1px 1px #ffce9859;
+  background: linear-gradient(172deg, #ffffff20, transparent 48%, #0002 74%, #ff8d3126);
+}
+.case-winline .case-logo-metal {
+  mask: url(assets/winline-rim.svg?v=601a884b) center / contain no-repeat;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(#ff9444, #ff6a13 40%, #fa5b09);
+}
+.case-winline .case-logo-metal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 1px #fff2bd, inset 0 -1px 1px #942400;
+}
+.case-winline .case-logo-lens {
+  inset: 18.1% auto auto 80.35%;
+  width: 15.12%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: absolute;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 30% 18% at 34% 15%, #fff6d9b3, transparent),
+    radial-gradient(circle at 46% 30%, #ff9742, #ff6a13 48%, #ec4800 70%, #ffad47 87%);
+  box-shadow: inset 0 1px 1px #ffde8b, inset 0 -1px 2px #ff9327, 0 1px 3px #0009;
+}
+
 
 .case-chexx {
   --logo-ratio: 180 / 17.6;

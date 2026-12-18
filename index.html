@@ -10,10 +10,7 @@
         document.documentElement.classList.add('demo');
       }
     </script>
-    <!-- The pig's mask is set in CSS, so the browser would find it late; CSS masks load with CORS, hence crossorigin -->
-    <link rel="preload" as="image" href="assets/pig-mask.avif?v=f682299f" type="image/avif" fetchpriority="high" crossorigin />
-    <link rel="preload" as="font" href="assets/fonts/pp-pangaia-medium.woff2?v=5320765f" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=670c45bd" />
+    <link rel="stylesheet" href="styles.css?v=fa8c25a2" />
     <!-- Yandex.Metrika counter. Not on the local preview, so working on the site does not count as visits -->
     <script type="text/javascript">
       if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
@@ -36,7 +33,6 @@
         <div class="header-fade" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="header-inner">
           <div class="pill-name">
-            <span class="pill-glow" aria-hidden="true"></span>
             <div class="pill-name-bar">
               <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu">
                 <span></span><span></span><span></span>
@@ -66,108 +62,9 @@
         </div>
       </header>
 
-      <main class="main">
-        <div class="glow" aria-hidden="true">
-          <div class="glow-shape"><picture><source srcset="assets/glow.avif?v=b9305954" type="image/avif" /><img src="assets/glow.webp?v=36a501e1" alt="" decoding="async" /></picture></div>
-        </div>
-
-        <section class="hero" id="home" aria-label="Главная">
-          <h1 class="hero-title">
-            <span>Designer building products</span>
-            <span>with purpose and sweet</span>
-            <span>over details</span>
-          </h1>
-
-          <!-- Artwork keeps the Figma composition (1308×728) and is scaled to its width by layout.js -->
-          <div class="visual">
-            <div class="visual-stage">
-              <div class="scene is-current">
-                <picture class="piece cinema art" style="--i: 0" data-tip-title="Онлайн-кинотеатр" data-tip-text="Витрина фильмов и подборок: от трейлера до просмотра в пару касаний"><source srcset="assets/hero-cinema.avif?v=fc468316" type="image/avif" /><img src="assets/hero-cinema.webp?v=dd2af254" width="668" height="462" alt="" decoding="async" /></picture>
-                <div class="piece pig art" style="--i: 1" aria-hidden="true"><span class="pig-hit" data-tip-title="Копилка" data-tip-text="3D-маскот, который копит кэшбэк и делает накопления осязаемыми"></span><picture><source srcset="assets/pig.avif?v=1e712023" type="image/avif" /><img src="assets/pig.webp?v=1a4161b0" alt="" decoding="async" /></picture></div>
-                <picture><source srcset="assets/cashback.avif?v=4f2e6df1" type="image/avif" /><img class="piece cashback art" style="--i: 2" data-tip-title="Кэшбэк" data-tip-text="Стикер-награда: возврат за активность, который хочется собрать" src="assets/cashback.webp?v=e4d5f20e" alt="" decoding="async" /></picture>
-                <div class="piece rot tickets art" style="--i: 3" data-tip-title="Мои билеты" data-tip-text="Геймификация: билеты за активность и место игрока в общем рейтинге">
-                  <div class="tickets-card">
-                    <div class="tickets-head">
-                      <p class="tickets-title">Мои билеты</p>
-                      <div class="tickets-badge">
-                        <span class="tickets-label">Накоплено</span>
-                        <span class="tickets-count">
-                          <img src="assets/ticket.svg?v=4473eccb" width="16" height="16" alt="" />
-                          <span>245</span>
-                          <img src="assets/chevron-right.svg?v=6117c3f4" width="16" height="16" alt="" />
-                        </span>
-                      </div>
-                    </div>
-                    <div class="tickets-foot">
-                      <div class="trophy">
-                        <div class="rot trophy-inner"><picture><source srcset="assets/trophy.avif?v=e531f22b" type="image/avif" /><img src="assets/trophy.webp?v=a6971f89" alt="" decoding="async" /></picture></div>
-                      </div>
-                      <p class="tickets-note">Так держать! Ты в <span class="gradient">топ 3.4%</span>  по числу билетов!</p>
-                    </div>
-                  </div>
-                </div>
-                <picture><source srcset="assets/phone.avif?v=8373d294" type="image/avif" /><img class="piece phone art" style="--i: 4" data-tip-title="Профиль игрока" data-tip-text="Баланс, бонусы и прогресс в одном экране: вся жизнь игрока в приложении" src="assets/phone.webp?v=ccaba1f2" alt="Экран профиля в мобильном приложении" decoding="async" /></picture>
-                <picture class="piece cv art" style="--i: 5" data-tip-title="Резюме" data-tip-text="Опыт, кейсы и контакты одним PDF"><source srcset="assets/hero-cv.avif?v=b63920ae" type="image/avif" /><img src="assets/hero-cv.webp?v=ab65c105" width="242" height="242" alt="" decoding="async" /></picture>
-              </div>
-              <div class="scene" aria-hidden="true">
-                <picture class="piece lesson art" style="--i: 0" data-tip-title="Онлайн-уроки" data-tip-text="Видеоурок с преподавателем, уровень ученика и маскот, который поддерживает по пути"><source data-srcset="assets/hero-lesson.avif?v=fe6754a0" type="image/avif" /><img data-src="assets/hero-lesson.webp?v=67fb8c07" width="659" height="566" alt="" decoding="async" /></picture>
-                <picture class="piece wallets art" style="--i: 1" data-tip-title="Криптокошелёк" data-tip-text="Баланс, переводы и доходные стратегии в одном приложении"><source data-srcset="assets/hero-wallets.avif?v=9c56458f" type="image/avif" /><img data-src="assets/hero-wallets.webp?v=28e243db" width="921" height="712" alt="" decoding="async" /></picture>
-                <picture class="piece raffle art" style="--i: 2" data-tip-title="Розыгрыш" data-tip-text="Таймер до конца раффла подогревает интерес"><source data-srcset="assets/hero-raffle.avif?v=fb1ff370" type="image/avif" /><img data-src="assets/hero-raffle.webp?v=53e9dc53" width="217" height="58" alt="" decoding="async" /></picture>
-              </div>
-              <div class="scene" aria-hidden="true">
-                <picture class="piece lucky-race art" style="--i: 0" data-tip-title="Lucky Race" data-tip-text="Лидерборд гонки: места игроков, ставки и призы"><source data-srcset="assets/hero-lucky-race.avif?v=df5988a9" type="image/avif" /><img data-src="assets/hero-lucky-race.webp?v=255d95d1" width="284" height="566" alt="" decoding="async" /></picture>
-                <picture class="piece casino art" style="--i: 1" data-tip-title="Промо CHEXX" data-tip-text="Ивент на 250 USDT: призовой фонд на 1000 победителей"><source data-srcset="assets/hero-casino.avif?v=a0aad473" type="image/avif" /><img data-src="assets/hero-casino.webp?v=7c591450" width="794" height="627" alt="" decoding="async" /></picture>
-                <picture class="piece race-banner art" style="--i: 2" data-tip-title="Хэллоуин-гонка" data-tip-text="Сезонный турнир с фондом 3000 USDT"><source data-srcset="assets/hero-race-banner.avif?v=d03ed94e" type="image/avif" /><img data-src="assets/hero-race-banner.webp?v=447b846e" width="648" height="195" alt="" decoding="async" /></picture>
-                <picture class="piece recipe art" style="--i: 3" data-tip-title="Рецепты" data-tip-text="Карточка рецепта: настроить под себя и сразу заказать ингредиенты"><source data-srcset="assets/hero-recipe.avif?v=90495864" type="image/avif" /><img data-src="assets/hero-recipe.webp?v=12181502" width="139" height="457" alt="" decoding="async" /></picture>
-              </div>
-            </div>
-          </div>
-
-          <!-- Phones: instead of the scenes taking turns, all their pictures in three dense,
-               overlapping compositions down the page, each picture rising out of the dark as it scrolls in (styles.css, .reel) -->
-          <div class="reel">
-            <div class="reel-group" style="--h: 140">
-              <picture class="reel-item" style="--x: -6; --y: 0; --w: 84; --z: 1"><source srcset="assets/hero-cinema.avif?v=fc468316" type="image/avif" /><img src="assets/hero-cinema.webp?v=dd2af254" width="1336" height="925" alt="Онлайн-кинотеатр" loading="lazy" decoding="async" /></picture>
-              <picture class="reel-item reel-late" style="--x: 68; --y: 4; --w: 28; --z: 3"><source srcset="assets/hero-cv.avif?v=b63920ae" type="image/avif" /><img src="assets/hero-cv.webp?v=ab65c105" width="484" height="484" alt="Резюме" loading="lazy" decoding="async" /></picture>
-              <picture class="reel-item" style="--x: 0; --y: 32; --w: 58; --z: 2"><source srcset="assets/phone.avif?v=8373d294" type="image/avif" /><img src="assets/phone.webp?v=ccaba1f2" width="886" height="1319" alt="Экран профиля в мобильном приложении" loading="lazy" decoding="async" /></picture>
-              <picture class="reel-item reel-late" style="--x: 34; --y: 42; --w: 66; --z: 3"><source srcset="assets/pig.avif?v=1e712023" type="image/avif" /><img src="assets/pig.webp?v=1a4161b0" width="1024" height="1024" alt="Копилка" loading="lazy" decoding="async" /></picture>
-              <picture class="reel-item" style="--x: 22; --y: 92; --w: 72; --z: 4"><source srcset="assets/cashback.avif?v=4f2e6df1" type="image/avif" /><img src="assets/cashback.webp?v=e4d5f20e" width="1163" height="849" alt="Кэшбэк" loading="lazy" decoding="async" /></picture>
-            </div>
-            <div class="reel-group" style="--h: 122">
-              <picture class="reel-item" style="--x: 2; --y: 0; --w: 88; --z: 1"><source srcset="assets/hero-lesson.avif?v=fe6754a0" type="image/avif" /><img src="assets/hero-lesson.webp?v=67fb8c07" width="1318" height="1132" alt="Онлайн-уроки" loading="lazy" decoding="async" /></picture>
-              <picture class="reel-item reel-late" style="--x: 50; --y: 2; --w: 46; --z: 3"><source srcset="assets/hero-raffle.avif?v=fb1ff370" type="image/avif" /><img src="assets/hero-raffle.webp?v=53e9dc53" width="434" height="117" alt="Розыгрыш" loading="lazy" decoding="async" /></picture>
-              <picture class="reel-item" style="--x: 0; --y: 50; --w: 102; --z: 2"><source srcset="assets/hero-wallets.avif?v=9c56458f" type="image/avif" /><img src="assets/hero-wallets.webp?v=28e243db" width="1600" height="1237" alt="Криптокошелёк" loading="lazy" decoding="async" /></picture>
-            </div>
-            <div class="reel-group" style="--h: 162">
-              <picture class="reel-item" style="--x: 0; --y: 0; --w: 94; --z: 3"><source srcset="assets/hero-race-banner.avif?v=d03ed94e" type="image/avif" /><img src="assets/hero-race-banner.webp?v=447b846e" width="1296" height="390" alt="Хэллоуин-гонка" loading="lazy" decoding="async" /></picture>
-              <picture class="reel-item" style="--x: 4; --y: 16; --w: 50; --z: 2"><source srcset="assets/hero-lucky-race.avif?v=df5988a9" type="image/avif" /><img src="assets/hero-lucky-race.webp?v=255d95d1" width="569" height="1132" alt="Lucky Race" loading="lazy" decoding="async" /></picture>
-              <picture class="reel-item reel-late" style="--x: 58; --y: 22; --w: 32; --z: 1"><source srcset="assets/hero-recipe.avif?v=90495864" type="image/avif" /><img src="assets/hero-recipe.webp?v=12181502" width="278" height="915" alt="Рецепты" loading="lazy" decoding="async" /></picture>
-              <picture class="reel-item" style="--x: -4; --y: 80; --w: 102; --z: 3"><source srcset="assets/hero-casino.avif?v=a0aad473" type="image/avif" /><img src="assets/hero-casino.webp?v=7c591450" width="1589" height="1254" alt="Промо CHEXX" loading="lazy" decoding="async" /></picture>
-            </div>
-          </div>
-        </section>
-
-        <section class="screen" id="work" aria-labelledby="work-title">
-          <h2 class="screen-title" id="work-title">Selected work</h2>
-          <p class="screen-text">
-            Product designer with <em>7 years</em> of experience. I&rsquo;ve built products in
-            <em>iGaming</em>, <em>fintech + web3</em> and <em>edtech</em> &mdash; from the first
-            flows to shipped interfaces, design systems and the small details that make people
-            come back.
-          </p>
-        </section>
-
-        <section class="screen" id="about" aria-labelledby="about-title">
-          <h2 class="screen-title" id="about-title">About &amp; contact</h2>
-          <p class="screen-note">Здесь будет рассказ о себе и контакты</p>
-        </section>
-      </main>
+      <main class="main" id="home"></main>
     </div>
     <script src="layout.js?v=08978c02"></script>
-    <script src="menu.js?v=cf2131d4"></script>
-    <script src="scenes.js?v=e3954562"></script>
-    <script src="artwork.js?v=302f6fbd"></script>
-    <script src="reel.js?v=86a33d1e"></script>
-    <script src="bounce.js?v=aaef8047"></script>
+    <script src="menu.js?v=9d9961d3"></script>
   </body>
 </html>

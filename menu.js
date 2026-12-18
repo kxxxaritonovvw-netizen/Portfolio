@@ -22,20 +22,6 @@ document.addEventListener('click', (event) => {
   if (!pill.contains(event.target)) setOpen(false);
 });
 
-// Hover light on the pill follows the mouse, at most once a frame
-const glow = pill.querySelector('.pill-glow');
-let glowX = null;
-pill.addEventListener('pointermove', (event) => {
-  if (event.pointerType !== 'mouse' || pill.classList.contains('is-open')) return;
-  if (glowX === null) requestAnimationFrame(() => {
-    // The rect is in screen px; scale back to the pill's own px in case the page is scaled (demo frame)
-    const rect = pill.getBoundingClientRect();
-    glow.style.setProperty('--glow-x', `${((glowX - rect.left) * pill.offsetWidth) / rect.width}px`);
-    glowX = null;
-  });
-  glowX = event.clientX;
-});
-
 // The pill names the section on screen: each titled section of the main page gets its title in the pill,
 // shown once the title itself scrolls up to the pill's bottom edge and slips under it; above the first one the name stays
 const swap = pill.querySelector('.name-swap');
@@ -79,10 +65,9 @@ if (titled.length) {
 
 menu.querySelectorAll('a[href^="#"]:not([href="#"])').forEach((link) => {
   const target = document.querySelector(link.getAttribute('href'));
-  if (!target) return;
   link.addEventListener('click', (event) => {
     event.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth' });
+    target?.scrollIntoView({ behavior: 'smooth' });
     setOpen(false);
   });
 });
